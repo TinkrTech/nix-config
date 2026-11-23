@@ -7,6 +7,9 @@
 	hosted-services = {
 		domain = "tinkrtech.net";
 		ip = "10.0.0.99";
+		
+		docker.enable = true;
+
 		immich = {
 			enable = true;
 			subdomain = "photos";

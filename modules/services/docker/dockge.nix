@@ -37,5 +37,9 @@ in
 				"--user=${service_uid}:${service_uid}"
 			];
 		};
+
+		services.caddy.virtualHosts."dockge.tinkrtech.net".extraConfig = ''
+			reverse_proxy ${cfg.ip}:5001
+		'';
 	};
 }
