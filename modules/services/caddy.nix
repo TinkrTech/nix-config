@@ -22,14 +22,14 @@ in
 				plugins = [
 					"github.com/caddy-dns/njalla@v1.0.0"
 				];
-				hash = "sha256-NsCpP9bl0dVt10RQoSQgQB4ZU2IgDe+988ImIx0Fw7g=";
+				hash = "sha256-FNu+XhEMLr4wWfo+iSoWlxbSurmvPjphU6yTQYd/s3c=";
 			};
 
 			dataDir = cfg.caddy.config-dir;
 			globalConfig = ''
-			acme_dns njalla {
-				api_token {env.NJALLA_API_TOKEN}
-			}
+				acme_dns njalla {
+					api_token {env.NJALLA_API_TOKEN}
+				}
 			'';
 
 			virtualHosts."tinkrtech.net".extraConfig = ''
