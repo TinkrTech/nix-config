@@ -52,6 +52,7 @@
 		group = "vanasa";
 		openssh.authorizedKeys.keys = [
 			"ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFtiSdfFJ3zCLbrnsaMt81YSH9cKWEpPxm+pSSDn9eOY jade@lopen"
+			"ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBclSo6bBh2PgFgUvMpS3Da/OIPuxe6jTrhVQ4kry56f jade@Ryzen-Desktop"
 		];
 		hashedPasswordFile = config.sops.secrets."vanasa/passwordHash".path;
 	};
