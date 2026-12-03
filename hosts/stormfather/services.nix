@@ -27,7 +27,11 @@
 			data-dir = "/mnt/vdev1/configs/jellyfin/config";
 		};
 
-		pihole.enable = true;
+		pihole = {
+			enable = true;
+			subdomain = "dns";
+			port = 8102;
+		};
 	
 		uptime-kuma = {
 			enable = true;
