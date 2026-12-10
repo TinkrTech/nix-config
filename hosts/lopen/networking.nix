@@ -25,6 +25,7 @@
 	
 	networking.wg-quick.interfaces = {
 		home-vpn = {
+			autostart = false;
 			address = [ "10.8.0.4/32" "fdcc:ad94:bacf:61a4::cafe:4/128" ];
 			dns = [ "10.0.0.99" ];
 			privateKeyFile = config.sops.secrets."home-vpn/private-key".path;
