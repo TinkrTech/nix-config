@@ -40,10 +40,9 @@ in
 				services.immich = {
 					enable = true;
 					package = pkgs.unstable.immich;
-					openFirewall = true;
 					host = "10.4.0.2";
 					port = cfg.immich.port;
-					
+					openFirewall = true;					
 					# To Do: Import settings
 					# See https://immich.app/docs/install/config-file for a list of options
 					settings = null;
@@ -59,7 +58,6 @@ in
 		};
 		
 		# users.users.apps.extraGroups = [ "video" "render" ];
-		networking.firewall.allowedTCPPorts = [ cfg.immich.port ];
 		services.caddy.virtualHosts."${url}".extraConfig = ''
 			reverse_proxy ${cfg.ip}:${toString cfg.immich.port}
 		'';

@@ -13,7 +13,6 @@ in
 			"vaultwarden-env-file" = { owner="vaultwarden"; group="vaultwarden"; };
 		};
 		
-		networking.firewall.allowedTCPPorts = [ cfg.vaultwarden.port ];
 		services.vaultwarden = {
 			enable = true;
 			

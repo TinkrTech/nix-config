@@ -20,7 +20,9 @@ in
 				PORT = toString cfg.uptime-kuma.port;
 			};
 		};
-		
+
+		networking.firewall.allowedTCPPorts = [ cfg.uptime-kuma.port ];
+
 		services.caddy.virtualHosts."${url}".extraConfig = ''
 			reverse_proxy ${cfg.ip}:${toString cfg.uptime-kuma.port}
 		'';

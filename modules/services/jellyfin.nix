@@ -86,7 +86,6 @@ in
 			internalInterfaces = [ "ve-jellyfin" ];
 			externalInterface = "enp7s0";
 		};
-		networking.firewall.allowedTCPPorts = [ cfg.jellyfin.port ];
 		
 		services.caddy.virtualHosts."${url}".extraConfig = ''
 			reverse_proxy ${cfg.ip}:${toString cfg.jellyfin.port}
