@@ -22,7 +22,7 @@ in
 				plugins = [
 					"github.com/caddy-dns/njalla@v1.0.0"
 				];
-				hash = "sha256-FNu+XhEMLr4wWfo+iSoWlxbSurmvPjphU6yTQYd/s3c=";
+				hash = "sha256-wwNADYgk6r73Sgr1nMsKd7IKQPpFvUw+qg2rn+2lYJc=";
 			};
 
 			dataDir = cfg.caddy.config-dir;
