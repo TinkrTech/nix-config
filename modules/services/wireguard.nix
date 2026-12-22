@@ -64,7 +64,11 @@ in
 				postDown = firewallRules "-D";
 	
 				peers = [
-					{ # jade-pixel-8	
+					{ # Rayne's iPhone
+						publicKey = "xx0nFe/CHSKYpp6i2hvGgJRQpyQximR4DUTKDsF22U8=";
+						allowedIPs = peerIpsFor 2;	
+					}
+					{# jade-pixel-8	
 						publicKey = "FNu2f4hbGz/X2V3zlcAVQBqYNjjKcw2Y00xjV4NLgAA=";
 						presharedKeyFile = config.sops.secrets."wg/jade-pixel-8-preshared".path;
 						allowedIPs = peerIpsFor 3;
