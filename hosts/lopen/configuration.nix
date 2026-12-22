@@ -20,6 +20,8 @@
 	environment.systemPackages = with pkgs; [
 		deploy-rs
 		uv
+		wireguard-tools
+		qrencode
 	];
 	
 	programs.nix-ld.enable = true;
