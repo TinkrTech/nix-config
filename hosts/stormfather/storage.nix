@@ -3,6 +3,7 @@
 	boot.supportedFilesystems = [ "zfs" ];
 
 	boot.zfs.extraPools = [ "vdev1" ];
+	boot.zfs.forceImportRoot = false; # todo: remove in 26.11
 	
 	# Needs to be unique for network disks.
 	# This is fine though since the disk is local

@@ -40,6 +40,26 @@ in
 			/mnt/vdev1/Shared 10.0.0.99/255.0.0.0(rw,sync,no_subtree_check,all_squash,anonuid=${vanasa.uid},anongid=${vanasa.gid})
 		'';
 	};
+	
+	environment.systemPackages = with pkgs; [
+		rsync
+	];
+
+	security.sudo = {
+		enable = true;
+		extraRules = [
+			{
+				users = [ "vanasa" ];
+				runAs = "apps";
+				commands = [
+					{
+						command = "/run/current-system/sw/bin/rsync";
+						options = [ "NOPASSWD" ];
+					}
+				];
+			}
+		];
+	};
 
 	services.samba = {
 		enable = true;
