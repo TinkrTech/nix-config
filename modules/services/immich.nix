@@ -19,6 +19,7 @@ in
 			privateNetwork = true;
 			hostAddress = cfg.ip;
 			localAddress = "10.4.0.2";
+			
 			forwardPorts = [{
 				containerPort = cfg.immich.port;
 				hostPort = cfg.immich.port;
@@ -34,12 +35,18 @@ in
 			config = {
 				system.stateVersion = config.system.stateVersion;
 				
+				# Container needs to pull ML models so needs networking
+				networking = {
+					defaultGateway = cfg.ip;
+					nameservers = [ "8.8.8.8" "9.9.9.9" ];
+				};
+
 				users.users.immich.uid = config.users.users.apps.uid;
 				users.groups.immich.gid = config.users.groups.apps.gid;
 
 				services.immich = {
 					enable = true;
-					package = pkgs.unstable.immich;
+					# package = pkgs.unstable.immich;
 					host = "10.4.0.2";
 					port = cfg.immich.port;
 					openFirewall = true;					
@@ -53,10 +60,16 @@ in
 				
 				# hardware.graphics = {
 				# # See https://wiki.nixos.org/wiki/Accelerated_Video_Playback
-				# };
+			 	# };
 			};
 		};
 		
+		networking.nat = {
+			enable = true;
+			internalInterfaces = [ "ve-immich" ];
+			externalInterface = "enp7s0";
+		};
+
 		# users.users.apps.extraGroups = [ "video" "render" ];
 		services.caddy.virtualHosts."${url}".extraConfig = ''
 			reverse_proxy ${cfg.ip}:${toString cfg.immich.port}
