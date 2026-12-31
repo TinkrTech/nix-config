@@ -19,6 +19,7 @@
 		ssh = "TERM=xterm-256color ssh"; # kitty fix
 		connect-home = "sudo systemctl start wg-quick-home-vpn.service";
 		disconnect-home = "sudo systemctl stop wg-quick-home-vpn.service";
+		compose2nix = "nix run github:aksiksi/compose2nix --";
 	};
 
 	# This value determines the Home Manager release that your configuration is

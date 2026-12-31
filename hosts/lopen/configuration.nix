@@ -19,9 +19,10 @@
 	# $ nix search wget
 	environment.systemPackages = with pkgs; [
 		deploy-rs
-		uv
-		wireguard-tools
+		nixfmt
 		qrencode
+		wireguard-tools
+		uv
 	];
 	
 	programs.nix-ld.enable = true;
