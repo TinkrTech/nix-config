@@ -2,13 +2,32 @@
 {
 	imports = [
 		../../modules/services
+		../../modules/sops.nix
 	];
+
+	sops = {
+		secrets."grist-password-hash" = { };
+		templates."grist.env".content = ''
+			GRIST_PASSWORD_HASH=${config.sops.placeholder."grist-password-hash"}
+		'';
+	};
 
 	hosted-services = {
 		domain = "tinkrtech.net";
 		ip = "10.0.0.99";
 		
-		docker.enable = true;
+		docker.enable = false;
+
+		grist = {
+			enable = true;
+			subdomain = "grist";
+			port = 8108;
+			data-dir = "/mnt/vdev1/Grist";
+			org = "vanasa";
+			
+			username = "jade@tinkrtech.net";
+			password-env-file = config.sops.templates."grist.env".path;
+		};
 
 		immich = {
 			enable = true;
